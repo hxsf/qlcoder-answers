@@ -5,7 +5,7 @@ title: Cookie
 source: https://qlcoder.app/task/7530
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 4
 points: 30.3
@@ -34,3 +34,16 @@ statement_source: 现站题面
 “所以，电话就是HTTP协议，优惠代码就是Cookie，当然，服务端要负责跟踪优惠代码的使用次数。在实战中，服务端会先发送一个神秘代码存在客户端这里，然后客户端带着这个特殊代码来服务端就能识别这个用户，从而不需要用户名密码就能进入登录状态。这就是网站实现自动登录的原理，大家懂了吗？”
 
 好了，王老师的课讲完了，我们也把这道题的答案放到你的Cookie里面啦。
+
+## 题解与验证
+
+匿名访问题页，查看 HTTP 响应中题目专用的 Cookie 名。以下命令只输出名称含“答案”的字段名。
+
+```sh
+curl -fsS -D - -o /dev/null https://qlcoder.app/task/7530 |
+  awk 'tolower($1) == "set-cookie:" && $2 ~ /答案/ {split($2, p, "="); print p[1]}'
+```
+
+实测输出 `这题的答案是oreo`，因此答案是 `oreo`。
+
+2026-12-01，新站判题通过。

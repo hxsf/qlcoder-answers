@@ -5,7 +5,7 @@ title: Domain
 source: https://qlcoder.app/task/76c2
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 6
 points: 45.45
@@ -33,3 +33,9 @@ statement_source: 现站题面
 因此我们需要根据ip来反查域名。
 
 本题的答案是`1.1.1.1`这个ip对应的域名。
+
+## 题解与验证
+
+在题目目录运行 `dig +short -x 1.1.1.1 @1.1.1.1`。PTR 记录返回 `one.one.one.one.`，末尾的点表示 DNS 根。Google 公共 DNS 的 PTR 查询得到同一结果，提交域名 `one.one.one.one`。
+
+2026-12-01，新站判题通过。

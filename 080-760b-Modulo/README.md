@@ -6,6 +6,7 @@ source: https://qlcoder.app/task/760b
 archived_on: '2026-12-01'
 availability: 开放
 solution_status: 未解决
+levels_passed: 1
 prerequisites:
 - 25
 points: null
@@ -175,3 +176,31 @@ map变成了
 ## 首关输入
 
 练习入口展示的第一关使用模数 2，地图为 3 × 3，提供两个单格图块。后续关卡随账号进度展示。 [本地文件](question/level-1.json) · [来源](https://qlcoder.app/train/automodu)
+
+## 题解与验证
+
+现站首关编号为 1。读取 [level-1.json](question/level-1.json)，初始棋盘只有第 0 行第 0、2 列为 1。两个图块都是单格 `X`，模数为 2，在这两格各放一个即可归零。
+
+| 放置步骤 | 零基坐标（行，列） | 第一行 | 第二行 | 第三行 |
+| --- | --- | --- | --- | --- |
+| 初始 | — | 101 | 000 | 000 |
+| 第一个 X | (0, 0) | 001 | 000 | 000 |
+| 第二个 X | (0, 2) | 000 | 000 | 000 |
+
+按图块顺序拼接行号和列号，保留开头的零，首关 `solution` 为 **`0002`**。题面演示的 `110102` 对应 [example.json](question/example.json) 中的三块图形。
+
+在本题目录运行以下代码可重放两次放置并验证最终棋盘。
+
+```python
+import json
+from pathlib import Path
+
+level = json.loads(Path("question/level-1.json").read_text())
+board = [list(map(int, row)) for row in level["map"]]
+assert level["pieces"] == ["X", "X"]
+for r, c in [(0, 0), (0, 2)]:
+    board[r][c] = (board[r][c] + 1) % int(level["modu"])
+assert all(cell == 0 for row in board for cell in row)
+```
+
+在新站提交首关的 `solution=0002` 后，判题页显示两个图块分别落在 (0, 0)、(0, 2)，最终九格全为 0，并提示「恭喜你,成功通过此关卡」。已验证 1/61 关。

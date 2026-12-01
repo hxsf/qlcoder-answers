@@ -5,7 +5,7 @@ title: 函数式编程-1
 source: https://qlcoder.app/task/75f9
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 1
 points: 29.41
@@ -53,3 +53,31 @@ statement_source: 现站题面
 ((null? (cdr d)) (car d))))
 (display (gao 987654321))
 ```
+
+## 题解与验证
+
+内层 `do` 依次把 `n−1` 到 `0` 放入表头，得到 `[0, 1, …, n−1]`。外层每次取走前两项，丢掉第二项，把第一项放回队尾。这等价于从 0 起围成一圈，每数到第二个数就淘汰它。
+
+设最后留下的编号为 `f(n)`。`f(1) = 0`。一轮淘汰后只剩偶数：若起初有 `2k` 个数，接着从 0 开始，故 `f(2k) = 2f(k)`；若有 `2k+1` 个数，0 会在绕回时被淘汰，接着从 2 开始，故 `f(2k+1) = 2f(k)+2`。因此把 n 写成 `2^m + r`（`0 ≤ r < 2^m`），结果为 `2r`。
+
+```sh
+python3 - <<'PYTHON'
+from collections import deque
+
+def survivor(n):
+    return 2 * (n - (1 << (n.bit_length() - 1)))
+
+for n in range(1, 501):
+    ring = deque(range(n))
+    while len(ring) > 1:
+        ring.rotate(-1)
+        ring.popleft()
+    assert ring[0] == survivor(n)
+
+print(survivor(987654321))
+PYTHON
+```
+
+前 500 个规模的队列模拟均与公式一致。题目给出的 n 为 `536870912 + 450783409`，答案为 **901566818**。
+
+2026-12-01，新站判题通过。

@@ -5,7 +5,7 @@ title: 逆向工程-begin
 source: https://qlcoder.app/task/7575
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 21
 points: 55.56
@@ -45,3 +45,27 @@ statement_source: 现站题面
 玩通关之后就能看到答案了…
 
 现在的浏览器已经不能播放 Flash，这个 swf 要用独立的播放器打开，或者反编译。
+
+## 题解与验证
+
+小游戏把关卡和通关提示拼成字符串，显示在 `lvltext` 中。附件是未压缩的 Flash 5 文件，通关提示可以直接在字节码的常量池里找到。在本题目录核对其偏移并查看对应的 ActionScript 1 字节码。
+
+```sh
+python3 -c "from pathlib import Path; print(Path('question/maeda.swf').read_bytes().index(b'y o u r   a n s w e r'))"
+xxd -g1 -s 0x23ce5 -l 362 question/maeda.swf
+```
+
+提示位于字节 146708。在这段字节码里，关卡号小于 15 时跳过答案计算；达到第 15 关后，程序将 `xx` 设为 18，`aa` 设为 17，依次执行下面的算术，然后将 `xx` 拼在答案提示后面。
+
+```python
+xx, aa = 18, 17
+xx *= 29 * aa
+xx += 5423 + aa
+xx *= 11
+xx -= 77 * aa
+print(xx)
+```
+
+本地计算得到 **156145**。
+
+2026-12-01，新站判题通过。

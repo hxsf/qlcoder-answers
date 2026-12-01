@@ -5,7 +5,7 @@ title: 彩虹
 source: https://qlcoder.app/task/7551
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 3
 points: 31.25
@@ -38,3 +38,15 @@ statement_source: 现站题面
 ### 资源存档说明
 
 - music.mp3 · 原地址返回 HTTP 404
+
+## 题解与验证
+
+用 ImageMagick 检查题面末尾的纯色图。在本目录运行：
+
+```sh
+magick question/61244.jpg -format '%k %[pixel:p{0,0}]\n' info:
+```
+
+输出 `1 srgb(176,223,229)`。全图只有一种颜色，按题意以连字符连接红、绿、蓝分量，答案为 **176-223-229**。
+
+2026-12-01，新站判题通过。

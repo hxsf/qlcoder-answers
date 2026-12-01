@@ -5,7 +5,7 @@ title: 自由之门
 source: https://qlcoder.app/task/7521
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 1
 points: 27.03
@@ -33,3 +33,13 @@ statement_source: 现站题面
 还有非常多优秀英文技术站点，你们自己去发现吧。当然，首先需要能够自由地访问互联网。
 
 这是一个需要翻墙的[Google链接](https://www.google.com.hk/search?hl=en&safe=strict&q=great+wall+of+china)，里面的第一条搜索结果最终指向的链接，就是这道题的答案。
+
+## 题解与验证
+
+题面指定的英语搜索词为 `great wall of china`，要取搜索结果跳转后的完整网址。原站时期的解题记录给出的答案是英文维基百科的长城词条，地址中的三个下划线也属于答案。搜索结果的排序可能随时间和地区变化。[当年的作答笔记，第 15 行](https://github.com/L1nwatch/qlcoder/blob/d80ab003c09b1a52fd1ae17dbfd37bbfb02410e7/README.md#L15)
+
+```sh
+curl -fsSL -o /dev/null -w '%{http_code} %{url_effective}\n' https://en.wikipedia.org/wiki/Great_Wall_of_China
+```
+
+实测返回 `200 https://en.wikipedia.org/wiki/Great_Wall_of_China`。新站技能树已有该账号的通关记录，本次未重复提交。

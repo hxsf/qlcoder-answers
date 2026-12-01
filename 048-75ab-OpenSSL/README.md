@@ -5,7 +5,7 @@ title: OpenSSL
 source: https://qlcoder.app/task/75ab
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 8
 points: 40
@@ -62,3 +62,16 @@ openssl对以上算法都有实现。
 下面有一个[使用openssl blowfish加密方式加密的文件](question/blowfish.data)，
 使用openssl解密之后就能看到答案了哦。
 blowfish的解密密码是[qlcoder]。
+
+## 题解与验证
+
+附件带有 OpenSSL `enc` 格式的盐值。题面给出了口令 `qlcoder`。用 Blowfish-CBC 解密，并显式指定制作这份旧附件时使用的 MD5 密钥派生摘要。在本题目录使用 OpenSSL 3 运行以下命令，Blowfish 由 legacy provider 提供。
+
+```sh
+openssl enc -d -bf-cbc -provider default -provider legacy -md md5 \
+  -pass pass:qlcoder -in question/blowfish.data
+```
+
+实测明文第二行是 `the answer is [fugu]`，答案为 **fugu**。
+
+2026-12-01，新站判题通过。

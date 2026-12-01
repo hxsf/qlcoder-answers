@@ -5,7 +5,7 @@ title: QR Code
 source: https://qlcoder.app/task/75c0
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 21
 points: 45.45
@@ -42,3 +42,15 @@ QR Code就是大家所熟悉的二维码，现在可以说在生活中随处可�
 下图是一个比较大的QR Code的image，这题的答案就在里面^_^。
 
 ![题图](question/144974949555397.png)
+
+## 题解与验证
+
+用 ZBar 解码原图。二维码正文有 22 行，末行直接给出答案。在本目录运行：
+
+```sh
+zbarimg -q --raw question/144974949555397.png | tail -n 1
+```
+
+输出 `The answer is E921775`，提交内容为 **E921775**。
+
+2026-12-01 已在新站账号的通关记录中核实。

@@ -6,6 +6,7 @@ source: https://qlcoder.app/task/759f
 archived_on: '2026-12-01'
 availability: 开放
 solution_status: 未解决
+levels_passed: 1
 prerequisites:
 - 25
 points: null
@@ -76,3 +77,36 @@ statement_source: 现站题面
 ## 首关输入
 
 现站练习页显示的初始关（level 0）共 3 行 3 列。地图按行排列，0 是需要清扫的地面，1 是障碍物。提交内容包括起点坐标及由 u、d、l、r 表示的移动方向。 [本地文件](question/level-0.txt) · [来源](https://qlcoder.app/train/autocr)
+
+## 题解与验证
+
+现站首关编号为 0。将 [level-0.txt](question/level-0.txt) 的 `map` 每三个字符分为一行，左上、右下是障碍物，其余七格都要清扫。从第一行的中间格出发（零基行号 0、列号 1），依次向右、下、左、下、右滑到头，路径字段为 `rdldr`。下面用数字标出进入每格的次序，起点计为第 1 格。
+
+```text
+#12
+543
+67#
+```
+
+从第 3 格向左的一步会连扫第 4、5 格。在本题目录运行以下代码，按遇到边界、障碍或已扫格才停的规则重放路线，输出七个互不重复的位置。
+
+```python
+from pathlib import Path
+from urllib.parse import parse_qs
+
+level = parse_qs(Path("question/level-0.txt").read_text().strip())
+rows, cols = int(level["x"][0]), int(level["y"][0])
+floor = {divmod(i, cols) for i, tile in enumerate(level["map"][0]) if tile == "0"}
+directions = {"r": (0, 1), "d": (1, 0), "l": (0, -1)}
+r, c = 0, 1
+order = [(r, c)]
+for move in "rdldr":
+    dr, dc = directions[move]
+    while (r + dr, c + dc) in floor and (r + dr, c + dc) not in order:
+        r, c = r + dr, c + dc
+        order.append((r, c))
+assert len(level["map"][0]) == rows * cols and set(order) == floor
+print(order)
+```
+
+新站表单采用从 1 开始的行、列坐标。提交 `x=1`、`y=2`、`path=rdldr` 后，判题页显示「恭喜你,成功通过此关卡」。已验证 1/50 关。

@@ -5,7 +5,7 @@ title: 可视化-1
 source: https://qlcoder.app/task/75de
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 18
 points: 41.67
@@ -35,3 +35,16 @@ statement_source: 现站题面
 每行有两个数，代表一个小圆的圆心位置，圆的半径统一是5..
 
 当你把这些小圆画出来，就可以很直观的看到答案了。
+
+## 题解与验证
+
+输入中每行是一对像素坐标。以白色为底，在每个点画一个半径 5 的黑圆，相邻黑圆会连成文字。在本目录运行：
+
+```sh
+awk '{print "circle", $1 "," $2, $1+5 "," $2}' question/145035182953188.txt |
+  magick -size 600x420 xc:white -fill black -draw @/dev/stdin -trim +repage /tmp/qlcoder-065.png
+```
+
+打开生成的 PNG，图中文字为 **d3js.org**。
+
+2026-12-01，新站判题通过。

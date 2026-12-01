@@ -5,7 +5,7 @@ title: JSON&XML
 source: https://qlcoder.app/task/7605
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 4
 points: 32.26
@@ -55,3 +55,19 @@ apache基金会下的主流项目,比如搜索框架solr,基本都会提供了wt
 ```
 
 请把它转成json格式,本题的答案是该json字符串。
+
+## 题解与验证
+
+XML 片段的顶层字段对应一个 JSON 对象，`gayfriend` 对应嵌套对象。每层重复的 `FavoriteFruits` 元素按出现顺序组成数组。两个年龄都是数值，`girlfriend` 的值是 JSON 的 `null`。
+
+```json
+{"name":"Sayalic","age":25,"girlfriend":null,"gayfriend":{"age":24.5,"name":"dploop","FavoriteFruits":["pear","lemon"]},"FavoriteFruits":["orange","banana","apple"]}
+```
+
+提交上面的一行 JSON。用 Python 标准库核对时，先移除 XML 声明并给片段加一个临时根元素，再逐层读取子节点；得到的字段、类型和数组顺序与该 JSON 一致。也可以在本题目录运行以下命令检查这段答案的 JSON 语法。
+
+```sh
+sed -n '/^```json$/,/^```$/p' README.md | sed '1d;$d' | python3 -m json.tool
+```
+
+2026-12-01，新站判题通过。

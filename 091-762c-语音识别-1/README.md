@@ -5,7 +5,7 @@ title: 语音识别-1
 source: https://qlcoder.app/task/762c
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 52
 points: 100
@@ -35,3 +35,17 @@ statement_source: 现站题面
 
 [这个mp3文件](question/145425353234642.mp3),由钢琴依次弹奏了12个音高。当你能清晰的分辨它所用到的音高,你就能知道这题的答案了。
 答案是由12个小写字母组成(cdefgab中的一个)。
+
+## 题解与验证
+
+用 FFmpeg 将音频解码为 8 kHz 单声道采样。12 个音的起音间隔约 0.8 秒，从每次起音后 0.22 秒处取 0.25 秒，避开起音瞬态。钢琴的泛音有时比基频更响，用自相关找重复周期可以减少把泛音误判成另一个音名的情况。
+
+在每段的周期候选中取接近最大相关值的第一个局部峰，换算频率后以 A4 = 440 Hz 映射到最近半音，并忽略八度。在本目录运行：
+
+```sh
+python3 solve.py
+```
+
+输出为 **feedabadbeef**，对应 `f e e d a b a d b e e f`。
+
+2026-12-01，新站判题通过。

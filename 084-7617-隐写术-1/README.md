@@ -5,7 +5,7 @@ title: 隐写术-1
 source: https://qlcoder.app/task/7617
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 18
 points: 45.45
@@ -59,3 +59,18 @@ ok,你将看到隐藏的信息:"Steganography"。
 大众点评正是利用了这些信息向苹果公司证明了图片的来源，最终保护了公司的利益。
 
 这题的答案在该lenna图片的红色分量上。
+
+## 题解与验证
+
+最初的 Lenna 彩图同时保留了三个颜色分量。把红色分量取成 0 至 255 的整数，对 2 取余，用黑色表示 0、白色表示 1，就能显出文字。
+
+在本题目录运行 ImageMagick。
+
+```sh
+magick question/145303100168558.png -channel R -separate +channel -depth 8 \
+  -fx 'mod(round(u*255),2)' /tmp/ql084.png
+```
+
+从生成的黑白图中央读出 **Trithemius**，首字母为大写 T。
+
+2026-12-01，新站判题通过。

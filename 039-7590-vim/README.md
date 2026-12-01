@@ -5,7 +5,7 @@ title: vim
 source: https://qlcoder.app/task/7590
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 2
 points: 34.48
@@ -39,3 +39,17 @@ try and fails，not fail to try！
 `it<Esc>$ae<Esc>ih<Esc>ea s<Esc>ii<Esc>bea na<Esc>hxpasr<Esc>iwe<Esc>A b<Esc>3aan<Esc>x`
 
 在获得答案的同时感受vim带来的美（gui）妙（chu）= =！
+
+## 题解与验证
+
+从空缓冲区开始，按题目顺序执行普通模式和插入模式的按键。用 Vim 的 `normal!` 重放可以避开自定义键位映射：
+
+```sh
+vim -Nu NONE -i NONE -n -es \
+  -c 'execute "normal! it\<Esc>$ae\<Esc>ih\<Esc>ea s\<Esc>ii\<Esc>bea na\<Esc>hxpasr\<Esc>iwe\<Esc>A b\<Esc>3aan\<Esc>x"' \
+  -c '1print' -c 'qa!'
+```
+
+缓冲区最终只有一行 `the answer is banana`，答案为 **banana**。
+
+2026-12-01，新站判题通过。

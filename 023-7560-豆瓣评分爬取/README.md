@@ -5,7 +5,7 @@ title: 豆瓣评分爬取
 source: https://qlcoder.app/task/7560
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 6
 points: 47.62
@@ -57,3 +57,11 @@ Google，Baidu的两大技术：爬虫和搜索。爬虫负责抓取整个互联
 ## 离线榜单
 
 这是千里码为本题保存的 2015 年 10 月榜单。打开[榜单第一页](question/douban-top250/start-000.html)可在本地翻阅全部 250 部电影，每页 25 部。各页的原始 HTML 保存在 [source/](question/douban-top250/source/)，可直接用于解析题目输入。
+
+## 题解与验证
+
+[solve.py](solve.py) 按文件名里的三位起始排名偏移读取十页原始 HTML，提取每部电影的 `v:average`。评分只有一位小数，用 `Decimal` 对前 166 项求和。
+
+在本题目录运行 `python3 solve.py`。实测共读到 250 项，前三部依次为 9.6、9.4、9.4，与题面示例相符。前 166 部总分为 **1466.5**。
+
+2026-12-01，新站判题通过。

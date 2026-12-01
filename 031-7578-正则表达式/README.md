@@ -5,7 +5,7 @@ title: 正则表达式
 source: https://qlcoder.app/task/7578
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 5
 points: 38.46
@@ -61,3 +61,31 @@ statement_source: 现站题面
 现在你的task就是写一个正则表达式来匹配这些符合要求的身份证号（出生年份在1985-1995的男性用户）并提交这个正则表达式.
 
 - 提交的正则不需要转义...举例如果需要匹配3个数字,提交 [\d]{3} 即可,不需要提交 [\\d]{3}
+
+## 题解与验证
+
+18 位号码的第 7–10 位是出生年份。题目含 1985 年、排除 1995 年，因此年份匹配 `19(8[5-9]|9[0-4])`。紧跟年份的六个数字对应月、日和顺序码的前两位；第 17 位须为奇数。最后一位可为数字或 X。
+
+提交的正则表达式为：
+
+```text
+^[0-9]{6}19(8[5-9]|9[0-4])[0-9]{6}[13579][0-9Xx]$
+```
+
+在本目录运行以下代码可复核年份边界及顺序码的奇偶。使用合成串覆盖 1900–1999 年、十种顺序码末位，以及数字和 X 两种校验位：
+
+```sh
+python3 - <<'PYTHON'
+import re
+
+pattern = re.compile(r'^[0-9]{6}19(8[5-9]|9[0-4])[0-9]{6}[13579][0-9Xx]$')
+for year in range(1900, 2000):
+    for digit in range(10):
+        for check in '0X':
+            sample = f'000000{year}010100{digit}{check}'
+            expected = 1985 <= year < 1995 and digit % 2 == 1
+            assert bool(pattern.fullmatch(sample)) == expected
+PYTHON
+```
+
+2026-12-01，新站判题通过。

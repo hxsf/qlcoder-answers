@@ -5,7 +5,7 @@ title: 抓包
 source: https://qlcoder.app/task/75c9
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 4
 points: 58.82
@@ -44,3 +44,15 @@ statement_source: 题面节选与转述
 这题的答案是该网站的host的域名。 格式:xxx.yyy.zzz。（举例: www.baidu.com）
 
 三个平台的题目程序均为命令行程序，Linux 版为 64 位。
+
+## 题解与验证
+
+HTTP 请求里的 `Host` 字段直接给出了目标域名。题目程序将请求头保存在明文字符串中，可从本题目录静态读取：
+
+```sh
+strings question/75c9linux.bin | grep '^Host: '
+```
+
+输出 `Host: gold.xitu.io`，答案是 `gold.xitu.io`。逐字节检查另外两个平台的附件，也找到了同一个请求头。
+
+2026-12-01，新站判题通过。
