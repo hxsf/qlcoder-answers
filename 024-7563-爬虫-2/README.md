@@ -18,7 +18,7 @@ author:
   location: 北京市|朝阳
   note: 无论是web1.0还是web2.0,都是内容为王...很多网站的价值本源就是『信息以更高效的形式聚合』。重点是聚合,不是产生...怎么聚合呢...当然是靠爬虫啦...
   avatar_type: 站点默认头像
-statement_source: 题面节选与转述
+statement_source: 现站题面
 ---
 
 # 爬虫-2
@@ -35,4 +35,4 @@ statement_source: 题面节选与转述
 
 商业&道德…其实很多是个伪命题。
 
-网站可以为不同爬虫声明抓取规则，并限制部分页面的访问。此题用一个只向指定爬虫开放的练习页面说明这一点，原评测的答案是该页面内的一段文本。
+这是一个秘密的[网页](https://qlcoder.app/train/secret)…禁止了所有其他爬虫…只接受HTTP USER AGENT是qlcoder spider的用户，答案就在这个秘密的网页中。

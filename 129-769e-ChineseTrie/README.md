@@ -5,6 +5,7 @@ title: ChineseTrie
 source: https://qlcoder.app/task/769e
 archived_on: '2026-12-01'
 sources:
+- https://qlcoder.app/task/76da
 - https://github.com/StdioA/qlcoder/blob/master/ChineseTrie/Main.java
 - https://github.com/StdioA/qlcoder/blob/master/ChineseTrie/exe.py
 - https://github.com/hxsf/qlcoder-answers/tree/8f1fd88ee3c8b7b823fc17d272d1359a0e24e566/129_ChineseTrie
@@ -20,12 +21,18 @@ author:
   role: null
   location: null
   note: null
-statement_source: 历史资料还原
+statement_source: 原始题面缺失
 ---
 
 # ChineseTrie
 
 ## 题面
+
+旧站题面正文尚未找回。下节引文是站方在悬赏榜中留下的记录。[千里码悬赏榜](https://qlcoder.app/task/76da)
+
+## 历史资料
+
+> 题面给了一段 Java：用 new Random(10) 生成 5000 万个汉字串
 
 用规定的 Java 伪随机序列生成五千万个词，求把所有词插入同一棵前缀树后节点的总数，根节点也计一个。生成器以 10 为 java.util.Random 的种子；每个词先取 nextInt(4)+2 作为长度，再对每个位置取 0x4e00+nextInt(0x9fa5-0x4e00) 对应的字符。输入由生成器产生，输出一个整数。
 

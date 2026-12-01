@@ -1,10 +1,11 @@
 ---
 id: 131
 hexid: 76a4
-title: git-bisect
+title: git-2
 source: https://qlcoder.app/task/76a4
 archived_on: '2026-12-01'
 sources:
+- https://qlcoder.app/task/76da
 - https://github.com/qlcoder-oreo/task76a4/tree/d09ead3cf5ef7cf7327dcbbf5ab373ec7b5989ff
 - https://github.com/qlcoder-oreo/task76a4/tree/88dccd64d23d66300ad59a660bacb678904f5e66
 availability: 历史题面
@@ -19,14 +20,20 @@ author:
   role: null
   location: null
   note: null
-statement_source: 历史资料还原
+statement_source: 原始题面缺失
 ---
 
-# git-bisect
+# git-2
 
 ## 题面
 
-给定一个有 10,000 次提交的 Git 仓库，每一版都附有 Python 源码 source.py 和单元测试 unit.py。最早版本能通过其配套测试，题目固定的末版无法通过。找出沿这段提交历史第一次使该版本测试失败的提交，返回它的 Git 提交标识；原站是否接受缩写未知。
+旧站题面正文尚未找回。下节引文是站方在悬赏榜中留下的记录。[千里码悬赏榜](https://qlcoder.app/task/76da)
+
+## 历史资料
+
+> 题目用的仓库还在（一万次提交，配一个单元测试），不知道要交的答案是什么格式
+
+本仓库旧目录名为 git-bisect。题目仓库的首尾版本、测试方法和本地定位结果见下节。旧站要求提交哪一次提交、使用何种标识格式，目前无法从原始题面确认。
 
 ## 题解与验证
 

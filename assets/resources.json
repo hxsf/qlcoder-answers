@@ -1649,6 +1649,15 @@
       "sha256": "37f104b71f9400716b5dc779b397008ed5b315c70eb8cc58cd722c04c5e079c9"
     },
     {
+      "url": "https://qlcoder.app/uploads/145441161159153.png",
+      "tasks": [
+        93
+      ],
+      "status": "missing",
+      "http_status": 404,
+      "original_url": "http://121.201.63.168/uploads/145441161159153.png"
+    },
+    {
       "url": "https://web.archive.org/web/20160614100235id_/http://www.qlcoder.com/system/App/User/avatars/000/000/055/thumb/neworeo.jpg",
       "tasks": [
         93

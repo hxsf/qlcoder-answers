@@ -91,4 +91,4 @@ statement_source: 现站题面
 
 PS:非常感谢@ikarienator提供的gatool。
 
-**本题暂不能提交。**春节活动题，配套的工具箱和提交接口没有恢复。
+<strong>本题暂不能提交。</strong>春节活动题，配套的工具箱和提交接口没有恢复。

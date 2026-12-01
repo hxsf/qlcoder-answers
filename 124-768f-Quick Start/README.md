@@ -5,6 +5,7 @@ title: Quick Start
 source: https://qlcoder.app/task/768f
 archived_on: '2026-12-01'
 sources:
+- https://qlcoder.app/task/76da
 - https://github.com/hxsf/qlcoder-answers/tree/8f1fd88ee3c8b7b823fc17d272d1359a0e24e566/124_Quick_Start
 availability: 历史题面
 solution_status: 未解决
@@ -18,12 +19,18 @@ author:
   role: null
   location: null
   note: null
-statement_source: 历史资料还原
+statement_source: 原始题面缺失
 ---
 
 # Quick Start
 
 ## 题面
+
+旧站题面正文尚未找回。下节引文是站方在悬赏榜中留下的记录。[千里码悬赏榜](https://qlcoder.app/task/76da)
+
+## 历史资料
+
+> 答案是三段代码（Python、Scala、Java 各一段）在 ideone.com 上的编号
 
 根据旧站时期留下的三份程序，需要构造一个跨语言的源码循环：运行 Java 程序输出 Python 源码，运行这段 Python 输出 Scala 源码，再运行 Scala 输出起初的 Java 源码。程序之间以标准输出传递源码。原题对文件名、结尾换行和提交顺序的具体规定未能确认。
 

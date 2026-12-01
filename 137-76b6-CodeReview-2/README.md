@@ -5,6 +5,7 @@ title: CodeReview-2
 source: https://qlcoder.app/task/76b6
 archived_on: '2026-12-01'
 sources:
+- https://qlcoder.app/task/76da
 - https://qlcoder.app/archive/q/77eb
 - https://github.com/hxsf/qlcoder-answers/tree/8f1fd88ee3c8b7b823fc17d272d1359a0e24e566/137_CodeReview-2
 availability: 历史题面
@@ -19,14 +20,20 @@ author:
   role: null
   location: null
   note: null
-statement_source: 历史资料还原
+statement_source: 原始题面缺失
 ---
 
 # CodeReview-2
 
 ## 题面
 
-这是一道 PHP 5 源码审阅题。旧档案保存了字符串处理代码和 Zend 运算相关头文件，适合用来阅读字符串处理与运行时运算的实现。完整题面、具体输入和原评测要求未恢复。
+旧站题面正文尚未找回。下节引文是站方在悬赏榜中留下的记录。[千里码悬赏榜](https://qlcoder.app/task/76da)
+
+## 历史资料
+
+> 和 PHP 解释器里 trim、is_numeric 的源码有关
+
+2016 年的讨论推荐阅读 PHP 5.6.22 的 php/ext/standard/string.c 和 php/Zend/zend_operators.h。本仓库留有这两份源码。
 
 ## 题解与验证
 

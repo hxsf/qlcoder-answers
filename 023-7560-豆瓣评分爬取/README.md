@@ -40,7 +40,7 @@ Google，Baidu的两大技术：爬虫和搜索。爬虫负责抓取整个互联
 
 这里通过一个非常简单的任务来让大家感受一下爬虫：
 
-[豆瓣电影Top250](https://qlcoder.app/train/douban)收录了至今为止，大家最喜欢的250部电影。
+[豆瓣电影Top250](question/douban-top250/source/start-000.html)收录了至今为止，大家最喜欢的250部电影。
 
 该列表呈现了每部电影的评分，年份等基本信息。
 

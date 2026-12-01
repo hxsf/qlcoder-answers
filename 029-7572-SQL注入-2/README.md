@@ -18,7 +18,7 @@ author:
   location: 北京市|海淀
   note: 盲注算不算是sql注入的最高境界呢...
   avatar_type: 站点默认头像
-statement_source: 题面节选与转述
+statement_source: 现站题面
 ---
 
 # SQL注入-2
@@ -35,4 +35,4 @@ statement_source: 题面节选与转述
 
 重要的事情要说三遍…
 
-这是后台登录表单的第二道安全审阅题。开发者已修改过输入过滤逻辑，题目要求判断变更是否足以保护身份验证。评测仍以受保护页面中的文本作为答案。
+经此一役，shinian同学洗心革面，发奋图强，终于脱胎换骨。这是shinian同学经过苦心修炼sql防注入大法之后的新的后台管理页面，点击进入[后台管理员登陆页面](https://qlcoder.app/train/admin2)，管理员的账号同样是shinian。

@@ -23,9 +23,9 @@
 | 算法、调试与服务 | ✅ [038 java反编译](./038-758d-java%E5%8F%8D%E7%BC%96%E8%AF%91/README.md) · ✅ [061 历史密文-1](./061-75d2-%E5%8E%86%E5%8F%B2%E5%AF%86%E6%96%87-1/README.md) · ✅ [070 历史密文-2](./070-75ed-%E5%8E%86%E5%8F%B2%E5%AF%86%E6%96%87-2/README.md) · ✅ [086 循环&递归-1](./086-761d-%E5%BE%AA%E7%8E%AF%26%E9%80%92%E5%BD%92-1/README.md) · ✅ [094 GDB](./094-7635-GDB/README.md) · ✅ [096 拟合-1](./096-763b-%E6%8B%9F%E5%90%88-1/README.md) · ✅ [099 分布式-1](./099-7644-%E5%88%86%E5%B8%83%E5%BC%8F-1/README.md) · ✅ [120 RSA](./120-7683-RSA/README.md) |
 | 前端代码评测 | ✅ [144 CSS图灵完备](./144-76cb-CSS%E5%9B%BE%E7%81%B5%E5%AE%8C%E5%A4%87/README.md) · ✅ [145 Sass](./145-76ce-Sass/README.md) |
 | 新站未通过或暂停 | ⬜ [017 我从哪里来](./017-754e-%E6%88%91%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5/README.md) · ⬜ [026 动态爬虫](./026-7569-%E5%8A%A8%E6%80%81%E7%88%AC%E8%99%AB/README.md) · ⬜ [034 喜刷刷](./034-7581-%E5%96%9C%E5%88%B7%E5%88%B7/README.md) · ⬜ [134 Headless爬虫](./134-76ad-Headless%E7%88%AC%E8%99%AB/README.md) · ⬜ [135 XSS-1](./135-76b0-XSS-1/README.md) |
-| 仅有旧站记录 | ⬜ [093 Reconnaissance](./093-7632-Reconnaissance/README.md) · ⬜ [124 Quick Start](./124-768f-Quick%20Start/README.md) · ⬜ [125 CodeReview](./125-7692-CodeReview/README.md) · ⬜ [127 RPC](./127-7698-RPC/README.md) · ⬜ [129 ChineseTrie](./129-769e-ChineseTrie/README.md) · ⬜ [131 git-bisect](./131-76a4-git-bisect/README.md) · ⬜ [137 CodeReview-2](./137-76b6-CodeReview-2/README.md) · ⬜ [140 持久化计数器](./140-76bf-%E6%8C%81%E4%B9%85%E5%8C%96%E8%AE%A1%E6%95%B0%E5%99%A8/README.md) |
+| 仅有旧站记录 | ⬜ [093 Reconnaissance](./093-7632-Reconnaissance/README.md) · ⬜ [124 Quick Start](./124-768f-Quick%20Start/README.md) · ⬜ [125 CodeReview](./125-7692-CodeReview/README.md) · ⬜ [127 RPC](./127-7698-RPC/README.md) · ⬜ [129 ChineseTrie](./129-769e-ChineseTrie/README.md) · ⬜ [131 git-2](./131-76a4-git-2/README.md) · ⬜ [137 CodeReview-2](./137-76b6-CodeReview-2/README.md) · ⬜ [140 持久化计数器](./140-76bf-%E6%8C%81%E4%B9%85%E5%8C%96%E8%AE%A1%E6%95%B0%E5%99%A8/README.md) |
 
-旧站第 127 题与新站第 104 题都叫 RPC。前者使用 Thrift，后者使用 Protocol Buffers，两题接口不同。第 093 题保留了旧站题页的分值与作者信息，第 124 和第 131 题沿用历史目录名。[第 093 题的旧站快照](https://web.archive.org/web/20160531081625/http://www.qlcoder.com:80/task/7632)
+旧站第 127 题与新站第 104 题都叫 RPC。前者使用 Thrift，后者使用 Protocol Buffers，两题接口不同。第 093 题从旧站快照恢复了原文，首段插图尚未找回。第 124、125、127、129、131、137、140 题的正文仍缺失，各题的「历史资料」保留站方留下的线索和仓库原有记录。[千里码悬赏榜](https://qlcoder.app/task/76da) · [第 093 题的旧站快照](https://web.archive.org/web/20160531081625/http://www.qlcoder.com:80/task/7632)
 
 ## 后续补录的题目
 
@@ -52,6 +52,17 @@
 ## 技能树与题目元数据
 
 每题 README 顶部的 YAML 记录数字题号、hexid、快照日期、题目开放状态、前置题、计分方式及已查到的作者信息。正文给出题面及附件，原有解题记录接在“题解与验证”一节。
+
+「题面」直接取自网页，保留故事、示例、表格和站方勘误。「题解与验证」及存档说明另列。同步脚本通过 `curl` 读取公开题页。用 Python 3 在仓库内建立虚拟环境后，可逐题对照原文。省略题号会核对全部现站题目。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install beautifulsoup4 'markdownify==1.2.4' 'PyYAML>=6,<7'
+.venv/bin/python tools/sync_statements.py 8 29 134
+.venv/bin/python tools/sync_statements.py --write 29
+```
+
+已有题页 HTML 快照时，加 `--cache-dir 目录` 可离线核对或写入，文件按三位题号命名，如 `029.html`。
 
 附件原网址、对应的本地路径、字节数和 SHA-256 收录在[资源清单](./assets/resources.json)。分段响应注明请求的字节范围，失效的原站文件保留采集时的 HTTP 状态。
 

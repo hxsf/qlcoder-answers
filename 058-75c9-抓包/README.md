@@ -17,7 +17,7 @@ author:
   role: 千里码 程序员鼓励师
   location: 浙江省|杭州
   note: 第一次接触抓包还是15年前的黑基论坛呢
-statement_source: 题面节选与转述
+statement_source: 现站题面
 ---
 
 # 抓包
@@ -43,7 +43,7 @@ statement_source: 题面节选与转述
 
 这题的答案是该网站的host的域名。 格式:xxx.yyy.zzz。（举例: www.baidu.com）
 
-三个平台的题目程序均为命令行程序，Linux 版为 64 位。
+三个程序都在命令行里运行，Linux 版是 64 位的；Linux 和 Mac 版下载后先 chmod +x。macOS 把它拦下来（弹窗说无法验证，或者终端里只显示 killed）时，运行 xattr -d com.apple.quarantine 75c9mac.bin 再试。
 
 ## 题解与验证
 

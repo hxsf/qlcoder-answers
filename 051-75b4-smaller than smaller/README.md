@@ -50,7 +50,7 @@ statement_source: 现站题面
 
 非常的sad..反而越压越长了…
 
-肿么办,[Burrows–Wheeler transform](https://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform)是一个优秀的重排序方案。请仔细看wiki中的例子以及"^|"的意义。
+肿么办,[Burrows–Wheeler transform](https://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform)是一个优秀的重排序方案。**请仔细看wiki中的例子以及"^|"的意义。**
 
 经过bwt之后
 
