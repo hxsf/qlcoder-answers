@@ -5,7 +5,7 @@ title: floodfill-1
 source: https://qlcoder.app/task/7611
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 65
 points: 83.33
@@ -47,3 +47,19 @@ floodfill的思想很简单，在这里不做过多的介绍，大家有兴趣�
 
 当你用floodfill正确的解析了这个文件，你会看到本题的答案。
 ![题图](question/145284816889895.png)
+
+## 题解与验证
+
+先从图片中心沿螺旋做四邻域广度优先搜索，记录到每个前景像素的最短步数。然后按颜色做第二次填充。原图的两种主色是白色和 RGB `(35, 182, 153)` 的蓝绿色。对每个通道允许 48 的偏差，并去掉面积不足 5 像素的抗锯齿碎片后，每个剩余色块对应一位。
+
+按色块内像素的平均步数由小到大排列，依次将蓝绿色记为 0、白色记为 1。共得到 8,360 位，每八位按高位在前组装成一个字节，恰好还原一张 80 × 40 的 PNG。图中文字是 **Kakkl**，最后一位为小写字母 l。新站判题通过。
+
+在本题目录使用 Python 3 和 ImageMagick 运行：
+
+```sh
+python3 solve.py > /tmp/qlcoder-082-answer.png
+magick /tmp/qlcoder-082-answer.png -scale 600% /tmp/qlcoder-082-zoom.png
+shasum -a 256 /tmp/qlcoder-082-answer.png
+```
+
+原尺寸结果共 1,045 字节，SHA-256 为 `b81b884aac8f019da9b1a2a6a2e7bf22bfb9a33f6554a8d8efd74779ce7e795f`。已逐块核对 PNG 的 CRC。

@@ -5,7 +5,7 @@ title: 以图搜图-1
 source: https://qlcoder.app/task/7554
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 18
 points: 50
@@ -30,3 +30,7 @@ statement_source: 现站题面
 - 2、图片搜索：目前有[百度识图](http://shitu.baidu.com/)、[搜狗](http://pic.sogou.com/)、谷歌等网站，用户通过上传图片进行全网同图片或者相似图片的搜索。
 - 请查询下面图片中人物，本题答案即为该人物名字。
 - ![题图](question/144056295283397.jpg)
+
+## 题解与验证
+
+出题人在作者注中特意提示了“黄金时代”。把它当作书名检索，对外经济贸易大学图书馆的书目记录将《黄金时代》的著者列为王小波。以这个书目线索提交 `王小波`，新站判定正确。[馆藏书目](https://opac.uibe.edu.cn/opac/book/f0b1a430a3d78e6251915fca78199cf6)
