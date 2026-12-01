@@ -1,4 +1,3 @@
-from itertools import combinations
 from pathlib import Path
 import re
 
@@ -9,13 +8,19 @@ weights = {int(number): int(weight) for number, weight in rows}
 if len(rows) != 15 or set(weights) != set(range(1, 16)):
     raise ValueError("题面表格应包含编号 1 到 15 的全部货物，每件恰好一行")
 
-best_weight = 0
-best_load = ()
-for count in range(1, len(weights) + 1):
-    for load in combinations(weights, count):
-        weight = sum(weights[number] for number in load)
-        if best_weight < weight <= 5000:
-            best_weight, best_load = weight, load
+capacity = 5000
+mask = (1 << (capacity + 1)) - 1
+reachable = [1]  # 第 0 位代表空车。每步保留位集，供最后反向选货。
+for weight in weights.values():
+    previous = reachable[-1]
+    reachable.append((previous | (previous << weight)) & mask)
 
+best_weight = reachable[-1].bit_length() - 1
+remaining = best_weight
+best_load = []
+for index, (number, weight) in reversed(list(enumerate(weights.items()))):
+    if not (reachable[index] >> remaining) & 1:
+        best_load.append(number)
+        remaining -= weight
 print(best_weight)
-print("-".join(map(str, best_load)))
+print("-".join(map(str, reversed(best_load))))
