@@ -9,14 +9,13 @@ prerequisites:
 - 24
 points: 1000
 scoring: 题页显示积分
-author_note_source: 原注转述
 author:
   name: 奥利奥
   avatar: ../assets/avatars/avatar-oreo.jpg
   avatar_url: https://qlcoder.app/uploads/avatar-oreo.jpg
   role: 千里码 程序员鼓励师
   location: 浙江省|杭州
-  note: 作者谈到，自动化浏览器会给反滥用机制带来挑战。
+  note: PhantomJS和selenium是反爬虫team的噩梦..!
 statement_source: 题面节选与转述
 ---
 
@@ -42,4 +41,4 @@ PhantomJS 是一个基于 WebKit 的服务器端 JavaScript API。它全面支�
 
 这道题讨论需要 JavaScript 渲染的网页，以及无头浏览器在此类页面中的作用。原题依赖一个外部邮箱服务和历史账号材料。新站页面注明这道题暂停提交。[新站题面](https://qlcoder.app/task/76ad)
 
-仓库保留了当时的题目材料和两份实验脚本。现有记录没有可核验的提交结果，本次仅做静态归档。
+据本仓库维护者说明，旧站练习使用的邮箱账号由主办方专门申请。目录按原样保存旧站题目输入和两份实验脚本。复活站已暂停提交，本次归档没有使用账号登录。

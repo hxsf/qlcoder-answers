@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>跑马灯</title>
+    <link rel="stylesheet" href="lottery.marquee.offline.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <ul class="prizes">
+            <li class="p1">大奖</li>
+            <li class="p2">谢谢参与</li>
+            <li class="p3">谢谢参与</li>
+            <li class="p4">谢谢参与</li>
+            <li class="p5">谢谢参与</li>
+            <li class="p6">谢谢参与</li>
+            <li class="p7">谢谢参与</li>
+            <li class="p8">谢谢参与</li>
+            <li class="p9">谢谢参与</li>
+            <li class="p10">谢谢参与</li>
+            <li class="p11">谢谢参与</li>
+            <li class="p12">谢谢参与</li>
+        </ul>
+        <div class="dashboard">
+            <a href="javascript:;" class="drawbtn">点我抽奖</a>
+        </div>
+    </div>
+    <!-- 脚本 -->
+    <script src="jquery-1.11.1.min.js"></script>
+    <script src="aes.js"></script>
+    <script src="lottery.marquee.js"></script>
+    <script type="text/javascript">
+    $(function() {
+        $('.drawbtn').click(function() {
+            $('.prizes').lottery({
+                winId: Math.floor(Math.random() * 11) + 1,
+                finish: function() {
+                    console.log('ok');
+                }
+            })
+        });
+    });
+    </script>
+</body>
+
+</html>

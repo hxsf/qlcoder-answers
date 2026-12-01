@@ -9,14 +9,13 @@ prerequisites:
 - 4
 points: 76.92
 scoring: 题页显示积分
-author_note_source: 原注转述
 author:
   name: 若远
   avatar: ../assets/avatars/missing.png
   avatar_url: https://qlcoder.app/avatars/thumb/missing.png
   role: 阿里巴巴 淘海外 移动事业部 反作弊专家
   location: 浙江省|杭州
-  note: 作者指出，虚假互动既消耗计算资源，也会损害正常用户的体验。
+  note: 虚假信息不仅占用了大量的服务器资源,还非常影响用户体验。 只有完全了解刷单公司是怎么操作的...才能彻底的防御住虚假信息的攻击...
   avatar_type: 站点默认头像
 statement_source: 题面节选与转述
 ---

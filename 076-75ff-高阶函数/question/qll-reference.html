@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QLL v1.0 语言参考</title>
+<style>
+html { color: #1f2428; background: white; }
+body { font: 1rem/1.65 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+h1, h2 { line-height: 1.25; }
+.reference-table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #b5bbc1; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: #eff1f3; }
+td:first-child, td:last-child { font-family: ui-monospace, monospace; }
+td { overflow-wrap: anywhere; }
+strong { color: #8d1c1c; }
+</style>
+</head>
+<body>
+<main>
+<h1>qllanguage-v1.0介绍</h1><p>
+qll是一个模仿nasa考试的程序员训练语言，它非常的简单，却又是图灵机完备的，可以支持循环，分支，判断，输入(后续增加)，输出，多线程(后续增加)等基本功能。<p>
+qll的数据存储非常的简单，由一个基本的整型(int32范围)栈构成，所有元素先进后出。<p>
+qll的代码由下面的指令列表构成，每个指令有一个独特的含义。当遇到无法识别的指令则异常退出。<p>
+
+在qll的程序运行阶段，程序的执行指针指向qll代码的第一个字符(codes[0],代码字符串的第1位)，在执行完当前指令后，执行指针向前移动一位(codes[1],代码字符串的第2位),并执行下一个指令。当执行指针遇到指令'e'程序结束。
+<p>
+qll-beta在qll-alpha的基础上增加了一个长度为1000的数组作为存储区。存储区的初始值都为0,程序的输入参数会存入存储区的最前面,例子里以字符串"apple"作为输入参数，同时增加两个和存储区相关的读写指令。
+<p>
+<strong>qll-v1.0在qll-beta的基础上增加了执行指针的调用栈。在每次执行'g'命令的时候,会把当前的执行指针的位置放入调用栈内，当执行'b'命令，会从调用栈中取出栈顶元素替换当前执行指针的位置。从而实现了基本的函数调用，递归和回调。</strong>
+
+<h2>指令和例子</h2>
+<div class="reference-table"><table>
+	<tr><th scope="col">指令</th><th scope="col">描述</th><th scope="col"><strong>举例(可以把例子中的代码放入本页面下方的在线IDE中执行),很重要,实践出真知</strong></th></tr>
+    <tr><td>' '</td><td>无意义的填充字符</td><td>无</td>
+		<tr><td>'p'</td><td>将栈首元素取出并以整数形式输出,类似<strong>p</strong>rintf</td><td>代码:"12345pppppe" 输出:"54321"</td>
+	<tr><td>'P'</td><td>将栈首元素取出并以ASCII码输出</td><td>代码:"99*Pe" 输出:"Q"</td>
+	<tr><td>'0'-'9'</td><td>将整数0-9放入栈</td><td>无</td>
+    <tr><td>'+'</td><td>取出栈顶的2个元素,将它们的和放回栈</td><td>代码:"123++pe" 输出:"6"</td>
+    <tr><td>'-'</td><td>取出栈顶的2个元素,将它们的差放回栈</td><td>代码:"54-pe" 输出:"1"</td>
+    <tr><td>'*'</td><td>取出栈顶的2个元素,将它们的乘积放回栈</td><td>代码:"234**pe" 输出:"24"</td>
+    <tr><td>'/'</td><td>取出栈顶的2个元素,将它们的商放回栈</td><td>代码:"92/pe" 输出:"4"</td>
+		<tr><td>'m'</td><td>取出栈顶元素x,将程序的执行指针向前<strong>m</strong>ove x位</td><td>代码:"34m2*pe3*pe" 输出:"9"</td>
+			<tr><td>'g'</td><td><strong>将当前执行指针放入调用栈</strong>，取出栈顶元素a,将程序的执行指针挪动到第a位</td><td>代码:"1yp48*P1+1g" 输出:"1,2,3...直到死循环异常"</td>
+				<tr><td>'i'</td><td>取出栈顶元素a,再取出栈顶元素b,<br>如果b等于0,那么将程序的执行指针向前挪动a位<br>类似<strong>i</strong>f</td><td>代码:"1yp48*P1+y9-2i1ge" 输出:"1 2 3 4 5 6 7 8 ",请仔细和上一行的例子做对比</td>
+					<tr><td>'d'</td><td>将栈顶元素弹出,<strong>d</strong>rop</td><td>代码:"12345dpe" 输出:"4"</td>
+    <tr><td>'y'</td><td>复制栈顶元素,并放入栈</td><td>代码:"1yyyppppe" 输出:"1111"</td>
+		<tr><td>'e'</td><td>当读到这个字符,程序结束,<strong>e</strong>nd</td><td>无</td>
+		<tr><td>'r'(beta版)</td><td>取出栈顶元素a,读取内存中的第a个元素放入栈。<strong>r</strong>ead</td><td>代码:"0rP1rP2rP3rP4rP5rpe" ,输出:"apple0"</td>
+		<tr><td>'s'(beta版)</td><td>取出栈顶元素a,再取出栈顶元素b,将b存入内存中的第a块区域。<strong>s</strong>ave</td><td>代码:"15s0rP1rP2rP3rP4rP5rpe" ,输出:"apple1",把内存中的0变成了1</td>
+		<tr><td>'b'(1.0版)</td><td>从调用栈中取出栈顶元素替换当前执行指针的位置。<strong>b</strong>ack</td><td><strong>代码:"99*6gey48*P6iyp1-6gb" ,输出:" 81 80...1",函数的地址是6,通过6g调用了递归函数,请仔细领悟...</strong></td>
+</table></div>
+</main>
+</body>
+</html>
