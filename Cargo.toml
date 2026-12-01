@@ -1,0 +1,3 @@
+[workspace]
+members = ["056-75c3-smallest"]
+resolver = "2"

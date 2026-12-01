@@ -317,5 +317,18 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.gitignore.io/api/windows,linux,osx,jetbrains,code,sublimetext,node,python,composer
-128_IP库/code/ip2.data
+128-769b-IP库/code/ip2.data
 .idea
+
+# 题解编译和运行产物
+*.class
+!/038-758d-java反编译/question/Branches.class
+/037-758a-访客统计2/gen
+/070-75ed-历史密文-2/main
+/086-761d-循环&递归-1/main
+/140-76bf-持久化计数器/test_text
+/106-7659-bmp/repaired.bmp
+/113-766e-File in File/imgs/
+/145-76ce-Sass/css/style.css
+/145-76ce-Sass/css/style.css.map
+/145-76ce-Sass/solution.css

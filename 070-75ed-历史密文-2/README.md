@@ -1,0 +1,62 @@
+---
+id: 70
+hexid: 75ed
+title: 历史密文-2
+source: https://qlcoder.app/task/75ed
+archived_on: '2026-12-01'
+availability: 开放
+prerequisites:
+- 48
+points: 50
+scoring: 题页显示积分
+author:
+  name: 千里码
+  avatar: ../assets/avatars/missing.png
+  avatar_url: https://qlcoder.app/avatars/thumb/missing.png
+  role: null
+  location: null
+  note: 雷神之锤的源码就好像宝藏一样...能发现非常多那个年代才有的极限的性能优化。
+  avatar_type: 站点默认头像
+statement_source: 现站题面
+---
+
+# 历史密文-2
+
+## 题面
+
+Quake-III Arena (雷神之锤3)是90年代的经典游戏之一。该系列的游戏不但画面和内容不错，而且即使计算机配置低，也能极其流畅地运行。
+
+![题图](question/145069253363257.jpg)
+
+雷神之锤三的源码目前已公开，其中有一段广为人知的[关于平方根倒数速算法](http://my.oschina.net/lmw/blog/366377)。
+
+当然这里我们要介绍的并不是如何开平方根。
+
+由于90年代计算机配置极低，因此涉及到加密算法的地方，也需要非常快的运算速度。
+oh，还有什么比位运算来得更快的呢~！！！
+
+以下是该加密算法的代码，分别提供了[c++版本](question/75ed.cpp)（感谢dploop），[java版本](question/75ed.java)(感谢shinian)，[python版本](question/75ed.py)（感谢马猴饲养员）。
+
+该加密算法用了1个长度为4的byte数组作为key。
+
+例子中比较明显，当key的取值为11,22,33,44的时候，"hello,world!"被加密成为了"5b0dcfc68c8d58e9c5680e4c"。
+
+下面这段是用该算法加密后的密文，key什么的我肯定不会告诉你的。这题的答案就在明文里。
+密文长度1968。
+
+```
+bb2af286e3ec8ead77cf81d0e7299fef8fd0a3837a4621fef3827dd0887c51aa168b4f0953aa3f070dfffc2cb0df8afdbdacbddce28165efe57ceac945cde63c28d23ce6e927a9f2624b4f8683fa51e8683da6fdaba13a2b055d0b2f7e0583f299081139027275089311cc6b112a124f85d3070dff6b237d53aa1f51805ed3aa3efd66e4dce2eb50ea29870dfffe26f4e66988116041b12073dda2f71d2292e381305ce28baf8dd3c643e1f92c90b1a45f1c86d6190e700ba932838d7794205669c54591205329eb468683fac9095e85c3cc51e868d1a05e6a4b4b8683fabb2af286e3ece9e546d02e504f85d36b0b5f6aa532bdacbde38530dce2e1130a12254fc8e9213751e868eb2137b1406ca72dff4601ff4aaf32a3837ad38a1f71827d7024139d22da5f64c56769c962215e0bab721340447c88fe5da29dd8805e6a412b6b237f590e33d16c464aaf327904132f89f0fc8adea589d2e8a550f50ed2250fdedcca814d095f990a334643a8ddaafdd0887ceb21175ca2bfd1a05ea9eb46d0887cc723d7bd28b2caaf30bf86ffdce2eb7faadfff46e45ce28b1f42a54603ff750eb305079658c2ab2ba313072dff6b237d53aa1f7f66e5d1c04fbfaeded1a05ab4267a152a12ea4361caaf324601ff6b2b5d8683fa1ca4dea6a9f2a60fdd690b5fd1aa3e5de280af89d28be925c643a1c5c5c6e729dcd90c50c723d73c2ad2ea21371d22923508923d2ad0d34e46620b5d8683fa71a05d8b2f3d3c2a92190830536c659ca4dc91281370827d7e26f3eb4b4bd0887ceb211705e3e61f84deeb6121d36c4490005245ede406a3f33d86fe074deb502e50620b5d71a05d53aa1f3508d2d3887ed0805fc643c167299ff0a0775ca2bf5da2d64f85d3d1805ffd8a9f50c82951805e7cea892a255e050dff6b237d53aa1fff66e6e9233ef50ed023813045c5c4b1ac5edfa2fd4aaf324f85d3870dfdbcee887daad63c4ae55f04d3e7618fbfaeded1a05ab4267a152a12ea4361aaa13abd2a92a6a9d227c9c4790413a3837a7ccae8ebc5467904122381536ba77250ea08936044c643c1716405d3887eea41216a237d53aa1f750e937ccac92a47608f85d33da6ff27a9f2b50ab2a9eb4586a3b3f08077930a12102a32870dffc4adf0fdaa9e7daabfa9c12c256fe80e0dffea610149095f438f5385e1ccc585d0df8ad7918e5d916a0507c3e48f81d33da6ff27a9f2a589d292205245ede4dfa2971d22926385533deec94aaf3258c04ca7a991af89d306e3e48f81d3bda6ffe5cfc67f06f2a9c366e68fd2936044c643c18b4f09e92137dce2814621fef3827dd0887c0727b649095f4f85d33f6aa4934045ff66e331426650ea4929c366702413604bce
+```
+
+## 题解与验证
+
+按题面给出的三字节分组算法还原 1,968 个十六进制字符。每轮加密先异或再循环移位，解密时对 24 位字先循环右移 7 位，再按最低两位选密钥字节做异或。每组逆算三轮，还原三个明文字节。
+
+[question](question/) 收录当前题密文、C++、Java、Python 加密示例和配图。历史解答 [main.cpp](main.cpp) 从已保存的四个字节 `122, 34, 79, 23` 开始试验，用可打印字符过滤结果。这条命令可复现该组密钥解出的英文原文。
+
+```sh
+c++ -std=c++17 -O2 main.cpp -o /tmp/qlcoder-070
+/tmp/qlcoder-070
+```
+
+最后一句用方括号标出答案 `bitoperation^|`。新站已判定正确。

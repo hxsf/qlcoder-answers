@@ -1,0 +1,16 @@
+@for $width from 3 through 7
+  @for $height from 3 through 7
+    $cells: ''
+    @for $y from 1 through $height
+      @for $x from 1 through $width
+        @if $cells != ''
+          $cells: $cells + ' + '
+        @if $y == 1 or $y == $height or $x == 1 or $x == $width
+          $cells: $cells + ':checked'
+        @else
+          $cells: $cells + 'input:not(:checked)'
+      @if $y < $height
+        @for $skip from 1 through (8 - $width)
+          $cells: $cells + ' + *'
+    #{$cells} ~ p:after
+      content: "connected"
