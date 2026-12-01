@@ -1,8 +1,8 @@
 # 千里码题解
 
-这里收录千里码（原 `qlcoder.com`）的 143 道题。原仓库有 44 道解题记录，另补录了 99 道题。在全部 143 道中，135 道来自复活站，8 道来自旧站存档。目录名采用 `数字ID-hexid-题目名字/`。数字 ID 至少三位，hexid 对应题面网址的最后一段。[千里码复活站](https://qlcoder.app)
+这里收录千里码（原 `qlcoder.com`）的 144 道题。原仓库有 44 道解题记录，另补录了 100 道题。在全部 144 道中，136 道来自复活站，8 道来自旧站存档。目录名采用 `数字ID-hexid-题目名字/`。数字 ID 至少三位，hexid 对应题面网址的最后一段。[千里码复活站](https://qlcoder.app)
 
-**✅ 已解决 65 题 · ⬜ 未解决 78 题**（截至 2026-12-01）。每道题的 README 用 `solution_status` 记录状态。仓库有新站判题通过记录时标为已解决。只有本地解法、旧站资料或尚无通过记录的题目标为未解决。分关题在目录中标明已通过关数，全部关卡通过后计入已解决。第 017 题已提交，因来源校验未通过。
+**✅ 已解决 65 题 · ⬜ 未解决 79 题**（截至 2026-12-01）。每道题的 README 用 `solution_status` 记录状态。仓库有新站判题通过记录时标为已解决。只有本地解法、旧站资料或尚无通过记录的题目标为未解决。分关题在目录中标明已通过关数，全部关卡通过后计入已解决。第 017 题已提交，因来源校验未通过。
 
 ## 技能树
 
@@ -25,11 +25,11 @@
 | 新站未通过或暂停 | ⬜ [017 我从哪里来](./017-754e-%E6%88%91%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5/README.md) · ⬜ [026 动态爬虫](./026-7569-%E5%8A%A8%E6%80%81%E7%88%AC%E8%99%AB/README.md) · ⬜ [034 喜刷刷](./034-7581-%E5%96%9C%E5%88%B7%E5%88%B7/README.md) · ⬜ [134 Headless爬虫](./134-76ad-Headless%E7%88%AC%E8%99%AB/README.md) · ⬜ [135 XSS-1](./135-76b0-XSS-1/README.md) |
 | 仅有旧站记录 | ⬜ [093 Reconnaissance](./093-7632-Reconnaissance/README.md) · ⬜ [124 Quick Start](./124-768f-Quick%20Start/README.md) · ⬜ [125 CodeReview](./125-7692-CodeReview/README.md) · ⬜ [127 RPC](./127-7698-RPC/README.md) · ⬜ [129 ChineseTrie](./129-769e-ChineseTrie/README.md) · ⬜ [131 git-2](./131-76a4-git-2/README.md) · ⬜ [137 CodeReview-2](./137-76b6-CodeReview-2/README.md) · ⬜ [140 持久化计数器](./140-76bf-%E6%8C%81%E4%B9%85%E5%8C%96%E8%AE%A1%E6%95%B0%E5%99%A8/README.md) |
 
-旧站第 127 题与新站第 104 题都叫 RPC。前者使用 Thrift，后者使用 Protocol Buffers，两题接口不同。第 093 题从旧站快照恢复了原文，首段插图尚未找回。第 124、125、127、129、131、137、140 题的正文仍缺失，各题的「历史资料」保留站方留下的线索和仓库原有记录。[千里码悬赏榜](https://qlcoder.app/task/76da) · [第 093 题的旧站快照](https://web.archive.org/web/20160531081625/http://www.qlcoder.com:80/task/7632)
+旧站第 127 题与新站第 104 题都叫 RPC。前者使用 Thrift，后者使用 Protocol Buffers，两题接口不同。第 093 题从旧站快照恢复了原文，首段插图尚未找回。第 124、125、127、129、131、137、140 题的正文仍缺失，各题的「历史资料」保留站方留下的线索和仓库原有记录。[千里码悬赏榜](./149-76da-%E6%82%AC%E8%B5%8F%E6%A6%9C/README.md) · [第 093 题的旧站快照](https://web.archive.org/web/20160531081625/http://www.qlcoder.com:80/task/7632)
 
 ## 后续补录的题目
 
-按题号查找这 99 道题。每个链接通向该题的离线题面和已有题解。已收存的题目附件放在对应目录的 `question/`，仍需在线获取的资源见题内说明。
+按题号查找这 100 道题。每个链接通向该题的离线题面和已有题解。已收存的题目附件放在对应目录的 `question/`，仍需在线获取的资源见题内说明。
 
 | 题号范围 | 题目 |
 | --- | --- |
@@ -47,7 +47,7 @@
 | 111–120 | ⬜ [111 千里语输入法](./111-7668-%E5%8D%83%E9%87%8C%E8%AF%AD%E8%BE%93%E5%85%A5%E6%B3%95/README.md) · ⬜ [112 千里码手机](./112-766b-%E5%8D%83%E9%87%8C%E7%A0%81%E6%89%8B%E6%9C%BA/README.md) · ⬜ [114 MySQL-分表分页](./114-7671-MySQL-%E5%88%86%E8%A1%A8%E5%88%86%E9%A1%B5/README.md) · ⬜ [116 帧间压缩-1](./116-7677-%E5%B8%A7%E9%97%B4%E5%8E%8B%E7%BC%A9-1/README.md) · ⬜ [117 帧间压缩-2](./117-767a-%E5%B8%A7%E9%97%B4%E5%8E%8B%E7%BC%A9-2/README.md) · ⬜ [118 topic model](./118-767d-topic%20model/README.md) · ⬜ [119 霍夫曼编码](./119-7680-%E9%9C%8D%E5%A4%AB%E6%9B%BC%E7%BC%96%E7%A0%81/README.md) |
 | 121–130 | ⬜ [121 多帧合成](./121-7686-%E5%A4%9A%E5%B8%A7%E5%90%88%E6%88%90/README.md) · ⬜ [122 千里基](./122-7689-%E5%8D%83%E9%87%8C%E5%9F%BA/README.md) |
 | 131–140 | ⬜ [136 XSS-2](./136-76b3-XSS-2/README.md) · ⬜ [139 沙盒逃逸](./139-76bc-%E6%B2%99%E7%9B%92%E9%80%83%E9%80%B8/README.md) |
-| 141–148 | ✅ [141 Domain](./141-76c2-Domain/README.md) · ⬜ [142 数组压缩](./142-76c5-%E6%95%B0%E7%BB%84%E5%8E%8B%E7%BC%A9/README.md) · ⬜ [143 NoSQL键值存储](./143-76c8-NoSQL%E9%94%AE%E5%80%BC%E5%AD%98%E5%82%A8/README.md) · ⬜ [146 赛码会2-排序](./146-76d1-%E8%B5%9B%E7%A0%81%E4%BC%9A2-%E6%8E%92%E5%BA%8F/README.md) · ⬜ [147 Docker](./147-76d4-Docker/README.md) · ⬜ [148 Dockerfile](./148-76d7-Dockerfile/README.md) |
+| 141–149 | ✅ [141 Domain](./141-76c2-Domain/README.md) · ⬜ [142 数组压缩](./142-76c5-%E6%95%B0%E7%BB%84%E5%8E%8B%E7%BC%A9/README.md) · ⬜ [143 NoSQL键值存储](./143-76c8-NoSQL%E9%94%AE%E5%80%BC%E5%AD%98%E5%82%A8/README.md) · ⬜ [146 赛码会2-排序](./146-76d1-%E8%B5%9B%E7%A0%81%E4%BC%9A2-%E6%8E%92%E5%BA%8F/README.md) · ⬜ [147 Docker](./147-76d4-Docker/README.md) · ⬜ [148 Dockerfile](./148-76d7-Dockerfile/README.md) · ⬜ [149 悬赏榜](./149-76da-%E6%82%AC%E8%B5%8F%E6%A6%9C/README.md) |
 
 ## 技能树与题目元数据
 
