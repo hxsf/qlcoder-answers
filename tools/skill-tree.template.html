@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千里码技能树</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #19333d; background: #fff; font: 15px/1.55 Inter, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .8rem clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid #cddadd; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 1.35rem; letter-spacing: .03em; }
+  h2 { font-size: 1.13rem; }
+  h3, label { display: block; margin-bottom: .4rem; font-size: .9rem; font-weight: 650; }
+  a { color: #12645b; text-underline-offset: .2em; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #007f9a; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  main { display: grid; grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr); min-height: calc(100vh - 4rem); }
+  aside { padding: 1.2rem; border-right: 1px solid #cddadd; max-height: calc(100vh - 4rem); overflow: auto; }
+  input { width: 100%; border: 1px solid #a0b5ba; border-radius: .4rem; padding: .52rem .7rem; background: white; }
+  #hint, #result-count, #status { color: #4f656d; font-size: .87rem; }
+  #hint, #result-count { margin-top: .65rem; }
+  .choices { margin: 0; padding: 0; list-style: none; }
+  .choices button { width: 100%; text-align: left; border: 0; background: transparent; border-radius: .3rem; padding: .28rem .4rem; }
+  .choices button:hover, .choices button[aria-current="true"] { background: #e5f2ef; }
+  .choices .number { display: inline-block; margin-right: .6rem; color: #49656b; font: .85em "IBM Plex Mono", ui-monospace, monospace; }
+  #results { max-height: 13rem; overflow-y: auto; margin-block: .25rem; }
+  #results.all-tasks { max-height: calc(100vh - 16rem); }
+  #detail { border-top: 1px solid #cddadd; margin-top: 1rem; padding-top: 1rem; }
+  #detail-header { display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
+  #dismiss { background: none; border: none; color: #49656b; font-size: .85rem; padding: .1rem .35rem; }
+  #open-task { display: inline-block; margin: .45rem 0 .8rem; font-weight: 600; }
+  #detail h3 { margin-top: .65rem; }
+  .empty { font-size: .9rem; color: #546c72; }
+  .map { display: flex; flex-direction: column; min-width: 0; }
+  .toolbar { display: flex; align-items: center; justify-content: end; gap: .4rem; min-height: 3.2rem; padding: .45rem 1rem; border-bottom: 1px solid #d7e0e2; }
+  .toolbar button { border: 1px solid #b9caca; padding: .24rem .68rem; background: #fff; border-radius: .35rem; font-weight: 600; }
+  .toolbar button:disabled { opacity: .4; cursor: default; }
+  .toolbar button:hover:enabled { border-color: #337168; }
+  #zoom { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; font-size: .85rem; }
+  #viewport { height: calc(100vh - 7.2rem); height: calc(100dvh - 7.2rem); min-height: 18rem; overflow: auto; background: #edf2f2; overscroll-behavior: contain; }
+  #stage { display: grid; place-items: center; width: max-content; min-width: 100%; min-height: 100%; }
+  #stage > svg { display: block; width: 100%; height: auto; }
+  #stage .unrelated { opacity: .20; }
+  #stage .selected-task { filter: drop-shadow(0 1px 3px #167d78); }
+  #stage [data-from].selected-edge, #stage [data-from].selected-edge path { stroke: #127c78; stroke-width: 2.5; }
+  @media (max-width: 700px) {
+    header { min-height: 3.2rem; }
+    main { display: flex; flex-direction: column; min-height: 0; }
+    aside { max-height: none; overflow: visible; border: 0; padding: .8rem 1rem; }
+    #results { max-height: 9rem; }
+    #results.all-tasks, #result-count.all-tasks { display: none; }
+    #detail .choices { max-height: 7rem; overflow: auto; }
+    .toolbar { border-top: 1px solid #d7e0e2; min-height: 2.8rem; }
+    #viewport { height: 65vh; height: 65dvh; }
+  }
+</style>
+</head>
+<body>
+<header><h1>千里码技能树</h1><a href="../README.md">题目目录</a></header>
+<main>
+  <aside aria-label="题目导航">
+    <label for="search">查找题目</label>
+    <input id="search" type="search" placeholder="输入题号或题名" autocomplete="off">
+    <p id="result-count" role="status" hidden></p>
+    <ul id="results" class="choices" aria-label="查找结果" hidden></ul>
+    <p id="hint">选择题目可查看它的前置题、后续题和题解。</p>
+    <section id="detail" aria-labelledby="selected-title" hidden>
+      <div id="detail-header"><h2 id="selected-title"></h2><button type="button" id="dismiss" aria-label="取消选择">取消</button></div>
+      <p id="status"></p>
+      <a id="open-task">打开题目 README</a>
+      <h3>直接前置</h3><ul id="before" class="choices"></ul>
+      <h3>直接后续</h3><ul id="after" class="choices"></ul>
+    </section>
+  </aside>
+  <section class="map" aria-label="技能关系图">
+    <div class="toolbar" role="group" aria-label="图形缩放">
+      <button type="button" id="smaller" aria-label="缩小">−</button><span id="zoom">100%</span><button type="button" id="larger" aria-label="放大">+</button>
+      <button type="button" id="fit">适应窗口</button>
+    </div>
+    <div id="viewport" tabindex="0" aria-label="技能树，可横向或纵向滚动"><div id="stage">
+<!-- SKILL_TREE_SVG -->
+    </div></div>
+  </section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const svg = document.querySelector('#stage > svg');
+const viewport = byId('viewport');
+const search = byId('search');
+const nodes = new Map();
+const edges = [...svg.querySelectorAll('[data-from][data-to]')];
+for (const el of svg.querySelectorAll('.task[data-id]')) {
+  const { id, title } = el.dataset;
+  const anchor = el.matches('a') ? el : el.querySelector('a');
+  const href = anchor.getAttribute('href') || anchor.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+  nodes.set(id, { el, id, title, href, before: [], after: [] });
+}
+for (const edge of edges) {
+  const { from, to } = edge.dataset;
+  nodes.get(to).before.push(from);
+  nodes.get(from).after.push(to);
+}
+let selected = null;
+let scale = 1;
+const box = svg.viewBox.baseVal;
+const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+const fitScale = () => Math.min(viewport.clientWidth / box.width, viewport.clientHeight / box.height, 1);
+const formatId = id => id.padStart(3, '0');
+
+function resize(value) {
+  scale = clamp(value, Math.min(fitScale(), .25), 5);
+  svg.style.width = (box.width * scale) + 'px';
+  svg.style.height = (box.height * scale) + 'px';
+  byId('zoom').textContent = Math.round(scale * 100) + '%';
+  byId('smaller').disabled = scale <= Math.min(fitScale(), .25);
+  byId('larger').disabled = scale >= 5;
+}
+
+function centerOn(el) {
+  const item = el.getBoundingClientRect(), frame = viewport.getBoundingClientRect();
+  viewport.scrollBy(item.left + item.width / 2 - frame.left - viewport.clientWidth / 2,
+                    item.top + item.height / 2 - frame.top - viewport.clientHeight / 2);
+}
+
+function zoomBy(factor) {
+  const frame = viewport.getBoundingClientRect(), old = svg.getBoundingClientRect();
+  const x = (frame.left + viewport.clientWidth / 2 - old.left) / old.width;
+  const y = (frame.top + viewport.clientHeight / 2 - old.top) / old.height;
+  resize(scale * factor);
+  if (selected) return centerOn(nodes.get(selected).el);
+  const current = svg.getBoundingClientRect();
+  viewport.scrollBy(current.left + current.width * x - frame.left - viewport.clientWidth / 2,
+                    current.top + current.height * y - frame.top - viewport.clientHeight / 2);
+}
+
+function listTasks(list, ids, emptyMessage) {
+  list.replaceChildren();
+  if (!ids.length && emptyMessage) {
+    const item = document.createElement('li');
+    item.className = 'empty';
+    item.textContent = emptyMessage;
+    list.append(item);
+  }
+  for (const id of [...ids].sort((a, b) => Number(a) - Number(b))) {
+    const item = document.createElement('li'), button = document.createElement('button');
+    const number = document.createElement('span');
+    button.type = 'button';
+    button.dataset.id = id;
+    if (selected === id) button.setAttribute('aria-current', 'true');
+    number.className = 'number';
+    number.textContent = formatId(id);
+    button.append(number, document.createTextNode(nodes.get(id).title));
+    item.append(button);
+    list.append(item);
+  }
+}
+
+function updateSearch() {
+  const q = search.value.trim().toLowerCase();
+  const showAll = !q && !selected;
+  const matches = !q ? (showAll ? [...nodes.values()] : []) : [...nodes.values()].filter(task =>
+    /^\d+$/.test(q) ? Number(task.id) === Number(q) : task.title.toLowerCase().includes(q));
+  listTasks(byId('results'), matches.map(task => task.id));
+  byId('results').classList.toggle('all-tasks', showAll);
+  byId('result-count').classList.toggle('all-tasks', showAll);
+  byId('result-count').textContent = showAll ? '全部 ' + matches.length + ' 题' :
+    matches.length ? matches.length + ' 道匹配题目' : '没有匹配的题目';
+  byId('results').hidden = !matches.length;
+  byId('result-count').hidden = !q && !showAll;
+  byId('hint').hidden = Boolean(q || selected);
+}
+
+function selectTask(id, focusResult = false) {
+  selected = id;
+  const task = nodes.get(id);
+  const neighbors = new Set(task ? [id, ...task.before, ...task.after] : []);
+  for (const other of nodes.values()) {
+    other.el.classList.toggle('unrelated', Boolean(task && !neighbors.has(other.id)));
+    other.el.classList.toggle('selected-task', other.id === id);
+  }
+  for (const edge of edges) {
+    const related = id === edge.dataset.from || id === edge.dataset.to;
+    edge.classList.toggle('unrelated', Boolean(task && !related));
+    edge.classList.toggle('selected-edge', related);
+  }
+  byId('detail').hidden = !task;
+  updateSearch();
+  if (!task) return;
+  byId('selected-title').textContent = formatId(id) + ' ' + task.title;
+  const progress = task.el.classList.contains('solved') ? '已解决' :
+    task.el.classList.contains('partial') ? '分关进度 ' + task.el.dataset.progress : '未解决';
+  const availability = task.el.dataset.availability;
+  byId('status').textContent = availability && availability !== '开放' ? progress + ' · ' + availability : progress;
+  byId('open-task').href = task.href;
+  listTasks(byId('before'), task.before, task.el.dataset.prerequisites === 'unknown' ? '前置关系未知' : '无');
+  listTasks(byId('after'), task.after, '无已记录的后续题');
+  if (scale < .9) resize(.9);
+  centerOn(task.el);
+  if (focusResult) byId('open-task').focus({ preventScroll: true });
+}
+
+search.addEventListener('input', updateSearch);
+search.addEventListener('keydown', event => {
+  const first = byId('results').querySelector('button');
+  if (!first || !search.value.trim()) return;
+  if (event.key === 'Enter') selectTask(first.dataset.id, true);
+  if (event.key === 'ArrowDown') { event.preventDefault(); first.focus(); }
+});
+document.querySelector('aside').addEventListener('click', event => {
+  const button = event.target.closest('button[data-id]');
+  if (button) selectTask(button.dataset.id, true);
+});
+svg.addEventListener('click', event => {
+  const el = event.target.closest('.task[data-id]');
+  if (!el || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  selectTask(el.dataset.id);
+});
+byId('dismiss').addEventListener('click', () => { selectTask(null); search.focus(); });
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  search.value = '';
+  selectTask(null);
+  search.focus();
+});
+byId('smaller').addEventListener('click', () => zoomBy(1 / 1.4));
+byId('larger').addEventListener('click', () => zoomBy(1.4));
+function fit() { resize(fitScale()); viewport.scrollTo(0, 0); }
+byId('fit').addEventListener('click', fit);
+let lastFit = fitScale();
+updateSearch();
+resize(Math.min(1, Math.max(.85, viewport.clientWidth / box.width)));
+const start = svg.querySelector('.task[data-id="1"]') || svg.querySelector('.task');
+if (start) centerOn(start);
+new ResizeObserver(() => {
+  if (Math.abs(scale - lastFit) < .001) fit();
+  lastFit = fitScale();
+}).observe(viewport);
+</script>
+</body>
+</html>
