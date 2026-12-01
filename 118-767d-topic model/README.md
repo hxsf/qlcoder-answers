@@ -5,6 +5,7 @@ title: topic model
 source: https://qlcoder.app/task/767d
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 42
 points: 142.86

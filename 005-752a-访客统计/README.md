@@ -5,6 +5,7 @@ title: 访客统计
 source: https://qlcoder.app/task/752a
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 3
 points: 27.03

@@ -5,6 +5,7 @@ title: 搜索提示-2
 source: https://qlcoder.app/task/7647
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 42
 points: 83.33

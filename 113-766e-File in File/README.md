@@ -5,6 +5,7 @@ title: File in File
 source: https://qlcoder.app/task/766e
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 40
 points: 52.63

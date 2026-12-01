@@ -8,6 +8,7 @@ sources:
 - https://web.archive.org/web/20160531081625/http://www.qlcoder.com:80/task/7632
 - https://github.com/StdioA/qlcoder/blob/master/skill-tree.jpg
 availability: 历史题面
+solution_status: 未解决
 prerequisites:
 - 46
 points: 12.5

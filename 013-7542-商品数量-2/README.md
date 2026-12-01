@@ -5,6 +5,7 @@ title: 商品数量-2
 source: https://qlcoder.app/task/7542
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 12
 points: 37.04

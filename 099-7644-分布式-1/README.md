@@ -5,6 +5,7 @@ title: 分布式-1
 source: https://qlcoder.app/task/7644
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 21
 points: 111.11

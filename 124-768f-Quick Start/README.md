@@ -7,6 +7,7 @@ archived_on: '2026-12-01'
 sources:
 - https://github.com/hxsf/qlcoder-answers/tree/8f1fd88ee3c8b7b823fc17d272d1359a0e24e566/124_Quick_Start
 availability: 历史题面
+solution_status: 未解决
 prerequisites: null
 points: null
 scoring: null

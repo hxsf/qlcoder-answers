@@ -5,6 +5,7 @@ title: 断点续传
 source: https://qlcoder.app/task/754b
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 6
 points: 40

@@ -5,6 +5,7 @@ title: 千里语输入法
 source: https://qlcoder.app/task/7668
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 108
 points: 66.67

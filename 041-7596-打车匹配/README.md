@@ -5,6 +5,7 @@ title: 打车匹配
 source: https://qlcoder.app/task/7596
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 25
 points: null

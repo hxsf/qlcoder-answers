@@ -5,6 +5,7 @@ title: Share
 source: https://qlcoder.app/task/75ea
 archived_on: '2026-12-01'
 availability: 暂停提交
+solution_status: 未解决
 prerequisites: []
 points: 0
 scoring: 题页显示积分

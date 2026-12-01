@@ -5,6 +5,7 @@ title: 文件管理
 source: https://qlcoder.app/task/755a
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 3
 points: 35.71

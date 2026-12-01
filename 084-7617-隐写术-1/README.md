@@ -5,6 +5,7 @@ title: 隐写术-1
 source: https://qlcoder.app/task/7617
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 18
 points: 45.45

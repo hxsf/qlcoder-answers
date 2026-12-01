@@ -5,6 +5,7 @@ title: 同图搜索-1
 source: https://qlcoder.app/task/757b
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 19
 points: 55.56

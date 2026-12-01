@@ -5,6 +5,7 @@ title: 正则表达式
 source: https://qlcoder.app/task/7578
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 5
 points: 38.46

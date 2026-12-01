@@ -5,6 +5,7 @@ title: 春节福利-遗传算法
 source: https://qlcoder.app/task/7638
 archived_on: '2026-12-01'
 availability: 暂停提交
+solution_status: 未解决
 prerequisites:
 - 25
 points: null

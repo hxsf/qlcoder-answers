@@ -5,6 +5,7 @@ title: 无双·历史密文-2
 source: https://qlcoder.app/task/7608
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 71
 points: 1000

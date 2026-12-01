@@ -5,6 +5,7 @@ title: 我要建站-1
 source: https://qlcoder.app/task/756c
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 4
 points: 43.48

@@ -5,6 +5,7 @@ title: 代理IP
 source: https://qlcoder.app/task/75a5
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 6
 points: 90.91

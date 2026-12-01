@@ -5,6 +5,7 @@ title: 时间线-2
 source: https://qlcoder.app/task/7662
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 110
 points: 111.11

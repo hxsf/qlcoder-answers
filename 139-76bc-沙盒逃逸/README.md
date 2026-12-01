@@ -5,6 +5,7 @@ title: 沙盒逃逸
 source: https://qlcoder.app/task/76bc
 archived_on: '2026-12-01'
 availability: 暂停提交
+solution_status: 未解决
 prerequisites:
 - 135
 points: 1000

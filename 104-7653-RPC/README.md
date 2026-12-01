@@ -5,6 +5,7 @@ title: RPC
 source: https://qlcoder.app/task/7653
 archived_on: '2026-12-01'
 availability: 暂停提交
+solution_status: 未解决
 prerequisites: []
 points: 1000
 scoring: 题页显示积分

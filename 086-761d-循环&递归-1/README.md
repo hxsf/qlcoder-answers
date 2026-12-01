@@ -5,6 +5,7 @@ title: 循环&递归-1
 source: https://qlcoder.app/task/761d
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 74
 points: 33.33

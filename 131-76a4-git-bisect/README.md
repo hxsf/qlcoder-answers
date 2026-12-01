@@ -8,6 +8,7 @@ sources:
 - https://github.com/qlcoder-oreo/task76a4/tree/d09ead3cf5ef7cf7327dcbbf5ab373ec7b5989ff
 - https://github.com/qlcoder-oreo/task76a4/tree/88dccd64d23d66300ad59a660bacb678904f5e66
 availability: 历史题面
+solution_status: 未解决
 prerequisites: null
 points: null
 scoring: null

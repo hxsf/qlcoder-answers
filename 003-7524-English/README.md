@@ -5,6 +5,7 @@ title: English
 source: https://qlcoder.app/task/7524
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 1
 points: 22.73

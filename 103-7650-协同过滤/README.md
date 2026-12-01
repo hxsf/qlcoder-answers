@@ -5,6 +5,7 @@ title: 协同过滤
 source: https://qlcoder.app/task/7650
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 14
 points: 52.63

@@ -5,6 +5,7 @@ title: Sass
 source: https://qlcoder.app/task/76ce
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 144
 points: 66.67

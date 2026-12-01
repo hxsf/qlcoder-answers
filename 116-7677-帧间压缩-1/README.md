@@ -5,6 +5,7 @@ title: 帧间压缩-1
 source: https://qlcoder.app/task/7677
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 51
 points: 200

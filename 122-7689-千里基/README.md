@@ -5,6 +5,7 @@ title: 千里基
 source: https://qlcoder.app/task/7689
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 34
 points: 166.67

@@ -5,6 +5,7 @@ title: Headless爬虫
 source: https://qlcoder.app/task/76ad
 archived_on: '2026-12-01'
 availability: 暂停提交
+solution_status: 未解决
 prerequisites:
 - 24
 points: 1000

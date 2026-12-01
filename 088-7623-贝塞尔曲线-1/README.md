@@ -5,6 +5,7 @@ title: 贝塞尔曲线-1
 source: https://qlcoder.app/task/7623
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 67
 points: 55.56

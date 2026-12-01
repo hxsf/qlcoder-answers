@@ -5,6 +5,7 @@ title: java反编译
 source: https://qlcoder.app/task/758d
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 30
 points: 55.56

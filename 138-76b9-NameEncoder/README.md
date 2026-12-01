@@ -5,6 +5,7 @@ title: NameEncoder
 source: https://qlcoder.app/task/76b9
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 66
 points: null

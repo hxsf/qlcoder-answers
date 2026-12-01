@@ -5,6 +5,7 @@ title: 数据挖掘-Warmup
 source: https://qlcoder.app/task/760e
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 5
 points: 47.62

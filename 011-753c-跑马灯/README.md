@@ -5,6 +5,7 @@ title: 跑马灯
 source: https://qlcoder.app/task/753c
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 10
 points: 47.62

@@ -9,6 +9,7 @@ sources:
 - https://github.com/StdioA/qlcoder/blob/master/ChineseTrie/exe.py
 - https://github.com/hxsf/qlcoder-answers/tree/8f1fd88ee3c8b7b823fc17d272d1359a0e24e566/129_ChineseTrie
 availability: 历史题面
+solution_status: 未解决
 prerequisites: null
 points: null
 scoring: null

@@ -5,6 +5,7 @@ title: GDB
 source: https://qlcoder.app/task/7635
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 已解决
 prerequisites:
 - 21
 points: 66.67

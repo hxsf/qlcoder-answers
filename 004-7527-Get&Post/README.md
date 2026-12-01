@@ -5,6 +5,7 @@ title: Get&Post
 source: https://qlcoder.app/task/7527
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 3
 points: 25.64

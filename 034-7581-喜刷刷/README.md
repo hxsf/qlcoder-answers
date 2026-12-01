@@ -5,6 +5,7 @@ title: 喜刷刷
 source: https://qlcoder.app/task/7581
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 4
 points: 76.92

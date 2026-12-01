@@ -5,6 +5,7 @@ title: 豆瓣评分爬取
 source: https://qlcoder.app/task/7560
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 6
 points: 47.62

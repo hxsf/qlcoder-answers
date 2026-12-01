@@ -5,6 +5,7 @@ title: 圆周率压缩法
 source: https://qlcoder.app/task/75cf
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 51
 points: 76.92

@@ -5,6 +5,7 @@ title: base64
 source: https://qlcoder.app/task/75e1
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 55
 points: 41.67

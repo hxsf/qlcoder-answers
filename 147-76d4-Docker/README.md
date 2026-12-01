@@ -5,6 +5,7 @@ title: Docker
 source: https://qlcoder.app/task/76d4
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites: null
 points: 125
 scoring: 题页显示积分

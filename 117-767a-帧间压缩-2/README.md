@@ -5,6 +5,7 @@ title: 帧间压缩-2
 source: https://qlcoder.app/task/767a
 archived_on: '2026-12-01'
 availability: 暂停提交
+solution_status: 未解决
 prerequisites:
 - 116
 points: 1000

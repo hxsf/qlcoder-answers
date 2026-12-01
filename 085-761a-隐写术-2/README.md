@@ -5,6 +5,7 @@ title: 隐写术-2
 source: https://qlcoder.app/task/761a
 archived_on: '2026-12-01'
 availability: 暂停提交
+solution_status: 未解决
 prerequisites:
 - 84
 points: 1000

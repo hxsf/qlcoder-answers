@@ -5,6 +5,7 @@ title: 可视化-1
 source: https://qlcoder.app/task/75de
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 18
 points: 41.67

@@ -5,6 +5,7 @@ title: 语音识别-2
 source: https://qlcoder.app/task/75c6
 archived_on: '2026-12-01'
 availability: 开放
+solution_status: 未解决
 prerequisites:
 - 91
 points: 142.86

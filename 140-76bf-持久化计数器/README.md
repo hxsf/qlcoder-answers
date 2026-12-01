@@ -8,6 +8,7 @@ sources:
 - https://qlcoder.app/archive/q/77f7
 - https://github.com/hxsf/qlcoder-answers/tree/8f1fd88ee3c8b7b823fc17d272d1359a0e24e566/140_%E6%8C%81%E4%B9%85%E5%8C%96%E8%AE%A1%E6%95%B0%E5%99%A8
 availability: 历史题面
+solution_status: 未解决
 prerequisites: null
 points: null
 scoring: null
