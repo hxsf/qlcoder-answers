@@ -67,10 +67,4 @@ statement_source: 现站题面
 
 ## 题解与验证
 
-将给定歌词做 Burrows–Wheeler 变换（BWT），再对结果做游程编码。输入的大小写会影响排序。题面给出的歌词保存在 [question/lyrics.txt](question/lyrics.txt)。[新站题面](https://qlcoder.app/task/75b4)
-
-## 题解
-
-保留原 JavaScript 的循环移位做法。在歌词前后加上 `^` 和 `|`，对所有循环移位按字典序排序，拼出各行的最后一个字符。接着按连续相同字符分组，每段最多编码 9 个字符。例如连续 18 个 A 编为 `A9A9`。
-
-在本题目录运行 `node main.js`，输出 `N3B9B2N1A1N5B4A2^1A9A4H1A9|1H1`。新站已判定正确。
+在本题目录运行 `node main.js` 可复现新站已判定正确的结果。[题面歌词](question/lyrics.txt) · [JavaScript 实现](main.js) · [循环移位与游程编码](writeups/bwt-and-run-length-encoding.md)
