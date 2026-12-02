@@ -1,3 +1,3 @@
 [workspace]
-members = ["056-75c3-smallest"]
+members = ["008-7533-数据脱敏", "056-75c3-smallest"]
 resolver = "2"

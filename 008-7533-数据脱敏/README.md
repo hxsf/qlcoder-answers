@@ -5,10 +5,11 @@ title: 数据脱敏
 source: https://qlcoder.app/task/7533
 archived_on: '2026-12-01'
 availability: 开放
-solution_status: 未解决
+solution_status: 已解决
 prerequisites:
 - 7
-points: 29.41
+points: 28.57
+points_as_of: '2026-12-02'
 scoring: 题页显示积分
 author:
   name: 阿润
@@ -34,3 +35,9 @@ shinian又是一个很喜欢用8位生日数字作为密码的人…糟糕,好�
 ## 核验记录
 
 用 `printf %s administrator | openssl dgst -md5` 计算小写 `administrator`（末尾无换行）的 MD5，得到 `200ceb26807d6bf99fd6f4f0d1ca54d4`，与题面摘要不符。
+
+## 题解与验证
+
+2026-12-02，已在新站技能树核对 hxsf 的通过记录。题页当时显示 28.57 积分。
+
+hxsf 的 Rust 解法保存在 [src/main.rs](src/main.rs)。在本题目录执行 `cargo check --locked --offline -p q-008-7533`，编译检查通过。
