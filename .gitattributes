@@ -1,0 +1,7 @@
+# 每行是一关的完整路线，单行可超过一百万个方向字符。
+044-*/solution/accepted.txt -diff
+150-*/solution/accepted.txt -diff
+
+# TSV 的行末制表符表示最后一列为空。
+044-*/solution/batch-results.tsv whitespace=-blank-at-eol
+150-*/solution/batch-results.tsv whitespace=-blank-at-eol
