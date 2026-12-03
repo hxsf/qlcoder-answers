@@ -1,0 +1,20 @@
+[package]
+name = "ql044"
+version = "0.1.0"
+edition = "2021"
+publish = false
+default-run = "ql044"
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "cookies", "rustls-tls"] }
+scraper = "0.24"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+rustsat = { version = "0.7.5", default-features = false }
+rustsat-minisat = "0.7.5"
+rustsat-batsat = "0.7.5"
+rustsat-cadical = "=0.7.5"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
